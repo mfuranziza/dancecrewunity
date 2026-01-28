@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CharacterController : MonoBehaviour
+public class DancerController : MonoBehaviour
 {
     // Reference to animator
     private Animator animator;
@@ -9,9 +9,9 @@ public class CharacterController : MonoBehaviour
     public string characterName = "Dancer";
     
     // Names of dance moves (set in Inspector)
-    public string dance1Name = "Move 1";
-    public string dance2Name = "Move 2";
-    public string dance3Name = "Move 3";
+    public string dance1Name = "Dance1";
+    public string dance2Name = "Dance2";
+    public string dance3Name = "Dance3";
     
     // Audio
     private AudioSource audioSource;
@@ -29,18 +29,41 @@ public class CharacterController : MonoBehaviour
     
     // Set to idle
     public void SetIdle()
+{
+    Debug.Log(characterName + " SetIdle() called"); // ADD
+    
+    if (animator == null)
     {
-        animator.SetInteger("danceMove", 0);
-        StopSound();
+        Debug.LogError(characterName + " - Animator is NULL!"); // ADD
+        return;
     }
+    
+    animator.SetInteger("danceMove", 0);
+    Debug.Log(characterName + " - Set danceMove to 0"); // ADD
+    
+    StopSound();
+}
     
     // Play specific dance move
     public void PlayDance(int danceNumber)
+{
+    Debug.Log(characterName + " PlayDance() received: " + danceNumber); // ADD
+    
+    if (animator == null)
     {
-        // danceNumber: 1, 2, or 3
-        animator.SetInteger("danceMove", danceNumber);
-        PlaySound();
+        Debug.LogError(characterName + " - Animator is NULL!"); // ADD
+        return;
     }
+    
+    Debug.Log(characterName + " - Setting danceMove to: " + danceNumber); // ADD
+    animator.SetInteger("danceMove", danceNumber);
+    
+    // Check what value animator actually has
+    int actualValue = animator.GetInteger("danceMove"); // ADD
+    Debug.Log(characterName + " - Animator danceMove is now: " + actualValue); // ADD
+    
+    PlaySound();
+}
     
     // Audio methods
     void PlaySound()

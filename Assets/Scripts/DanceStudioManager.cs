@@ -7,12 +7,12 @@ public class DanceStudioManager : MonoBehaviour
     public static DanceStudioManager Instance;
     
     // Character references
-    public CharacterController character1;
-    public CharacterController character2;
-    public CharacterController character3;
+    public DancerController character1;
+    public DancerController character2;
+    public DancerController character3;
     
     // Currently selected character
-    private CharacterController currentCharacter;
+    private DancerController currentCharacter;
     
     // UI Text references (to show dance names)
     public TextMeshProUGUI dance1ButtonText;
@@ -43,7 +43,7 @@ public class DanceStudioManager : MonoBehaviour
     }
     
     // Select a character
-    public void SelectCharacter(CharacterController character)
+    public void SelectCharacter(DancerController character)
     {
         // Stop current character's animation
         if (currentCharacter != null)
@@ -96,18 +96,21 @@ public class DanceStudioManager : MonoBehaviour
     
     public void PlayDance1()
     {
+        Debug.Log("PlayDance1 called!");
         if (currentCharacter != null)
             currentCharacter.PlayDance(1);
     }
     
     public void PlayDance2()
     {
+        Debug.Log("PlayDance2 called!");
         if (currentCharacter != null)
             currentCharacter.PlayDance(2);
     }
     
     public void PlayDance3()
     {
+        Debug.Log("PlayDance3 called!");
         if (currentCharacter != null)
             currentCharacter.PlayDance(3);
     }
